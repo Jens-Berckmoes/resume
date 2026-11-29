@@ -375,6 +375,27 @@ a.active {
     position: relative;
 }
 
+.timeline-event--subtle .timeline-event-copy {
+    padding: 0.75em 2em;
+    opacity: 0.78;
+}
+
+.timeline-event--subtle .timeline-event-copy h3 {
+    font-size: 1.25em;
+}
+
+.timeline-event--subtle .timeline-event-icon {
+    background-color: #999;
+    width: 0.75em;
+    height: 0.75em;
+    margin: 0.65em 0.5em 0.5em -0.375em;
+}
+
+.timeline-event--subtle .timeline-event-thumbnail {
+    background-color: #666;
+    margin-bottom: 0.6em;
+}
+
 .timeline-event:hover .timeline-event-icon {
     -webkit-transform: rotate(-45deg);
     transform: rotate(-45deg);
