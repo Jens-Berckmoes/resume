@@ -1,419 +1,587 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="light">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title id="title_text">Resume</title>
-    <!-- Bootstrap -->
-    <link href="css/bootstrap.min.css" rel="stylesheet">
-    <link href="ionicons/css/ionicons.min.css" rel="stylesheet">
-    <link href="css/animate.min.css" rel="stylesheet">
-    <link href="css/aos.css" rel="stylesheet">
-    <!-- main style -->
-    <link href="css/style.css" rel="stylesheet">
-    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-      <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
-    <![endif]-->
+    <title>Jens Berckmoes — Senior Fullstack Developer</title>
+    <meta name="description" content="Senior Fullstack Developer with 7+ years of experience in Java (8–25), Spring Boot, Hibernate, Angular 22, Clean Code, and agentic AI workflows.">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='28' fill='%23ffffff'%3EJB%3C/text%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('resume-theme');
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+            } catch (e) {}
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+<body id="top">
+    <a class="skip-link" href="#main" data-i18n="ui.skipToContent">Skip to main content</a>
 
-<body>
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a class="brand" href="#top" aria-label="Jens Berckmoes">
+                <span class="brand-mark" aria-hidden="true">JB</span>
+                <span class="brand-name">Jens Berckmoes</span>
+            </a>
 
-    <!-- Preloader -->
-    <div id="preloader">
-        <div id="status">
+            <nav class="site-nav" id="primaryNav" aria-label="Primary navigation" data-i18n-aria="ui.navLabel">
+                <ul class="nav-list">
+                    <li><a class="nav-link" href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a class="nav-link" href="#experience" data-i18n="nav.experience">Experience</a></li>
+                    <li><a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+                    <li><a class="nav-link" href="#education" data-i18n="nav.education">Education</a></li>
+                    <li><a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
 
-            <div class="preloader" aria-busy="true" aria-label="Loading, please wait." role="progressbar">
+            <div class="header-controls">
+                <div class="lang-switcher" role="group" aria-label="Select language" data-i18n-aria="ui.langLabel">
+                    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="nl" aria-pressed="false">NL</button>
+                    <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+                </div>
+
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" data-i18n-aria="ui.themeToggle" data-i18n-title="ui.themeToggle" title="Toggle color theme" aria-pressed="false">
+                    <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="icon-btn print-btn-header" data-action="print" aria-label="Print / PDF" data-i18n-aria="ui.print" data-i18n-title="ui.print" title="Print / PDF">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                </button>
+
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-controls="mobileDrawer" aria-expanded="false" aria-label="Toggle navigation menu" data-i18n-aria="ui.menuToggle">
+                    <svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    <svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
-
         </div>
-    </div>
-    <!-- ./Preloader -->
-    
-    <!-- header -->
-    <header class="navbar-fixed-top">
-        <nav>
-            <ul>
-                <li ><a href="#about" id="about_text">About</a></li>
-                <li ><a href="#experience" id="experience_text">experience</a></li>
-                <li ><a href="#education" id="education_text">education</a></li>
-                <li ><a href="#accomplishments" id="accomplishments_text">accomplishments</a></li>
-                <li ><a href="#skills" id="skills_text">skills</a></li>
-                <li ><a href="#contact" id="contact_text">contact</a></li>
-                <select id="languageSwitcher">
-                    <option value="en">English</option>
-                    <option value="nl">Dutch</option>
-                </select>
-            </ul>
-        </nav>
+
+        <div class="mobile-drawer" id="mobileDrawer" hidden>
+            <nav aria-label="Primary navigation" data-i18n-aria="ui.navLabel">
+                <ul class="mobile-nav-list">
+                    <li><a class="mobile-nav-link" href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a class="mobile-nav-link" href="#experience" data-i18n="nav.experience">Experience</a></li>
+                    <li><a class="mobile-nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+                    <li><a class="mobile-nav-link" href="#education" data-i18n="nav.education">Education</a></li>
+                    <li><a class="mobile-nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    <!-- ./header -->
-    
-    <!-- home -->
-    <div class="section" id="home" data-stellar-background-ratio="0.5">
-        <div class="container">
-            <div class="disply-table">
-                <div class="table-cell" data-aos="fade-up" data-aos-delay="0">
-                    <h4>Jens Berckmoes</h4>
-                    <h1>Senior Fullstack Developer</h1> </div>
-            </div>
-        </div>
-    </div>
-    <!-- ./home -->
-    
-    <!-- about -->
-    <div class="section" id="about">
-        <div class="container">
-            <div class="col-md-6" data-aos="fade-up">
-                <h4>01</h4>
-                <h1 class="size-50" id="about_text_h1">About me</h1>
-                <div class="h-50"></div>
-                <p id="about_text_p">Senior Fullstack Developer with 7 years of experience in Java (8–25), Spring Boot, Hibernate, and Angular 22. Driven by clean code, thorough testing, and continuous learning—now also integrating agentic AI workflows into daily development. I take ownership, think outside the box, and bring teams together to deliver the bigger picture.</p>
-                <div class="h-50"></div>
-            </div>
-            <div class="col-md-6 about-img-div">
-                <img src="img/about-img.jpg" width="400" class="img-responsive" alt="" allign="right" data-aos="fade-right" data-aos-delay="0" />
-            </div>
-        </div>
-    </div>
-    <!-- ./about -->
-    
-    <!-- experience  -->
-    <div class="section" id="experience">
-        <div class="container">
-            <div class="col-md-12">
-                <h4>02</h4>
-                <h1 class="size-50" id="experience_text_h1">Experience</h1>
-                <div class="h-50"></div>
-            </div>
-            <div class="col-md-12">
-                <ul class="timeline">
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="experience_text_sopra_date">February 2026 - now</p>
-                            <h3>Sopra Steria - My Health</h3>
-                            <h4 id="experience_text_sopra_role">Senior Fullstack Developer &mdash; Java, Angular, Agentic AI</h4>
-                            <ul>
-                                <li id="experience_text_sopra_li_1">Developing and supporting the My Health platform with a fullstack focus on Java (21 &rarr; 25), Angular, and agentic-driven AI workflows.</li>
-                                <li id="experience_text_sopra_li_2">Taking on senior responsibilities including Java code reviews and mentoring junior developers.</li>
-                                <li id="experience_text_sopra_li_3">Led the build system migration from Maven to Gradle and upgraded the codebase from Java 21 to Java 25.</li>
-                                <li id="experience_text_sopra_li_4">Executed a GitHub repository migration across accounts and collaborated with a junior developer on setting up an agentic AI workflow.</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="timeline-event timeline-event--subtle" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="experience_text_personal_date_1">March 2024 - January 2026</p>
-                            <h3 id="experience_text_h3_1">Family Sabbatical</h3>
-                            <p id="experience_text_personal_li_1">Career break to care for family while keeping Java and Angular skills sharp through personal projects.</p>
-                        </div>
-                    </li>
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="experience_text_acerta_date_1">January 2020 - March 2024</p>
-                            <h3>Assign - Acerta</h3>
-                            <h4>Medior Java Developer</h4>
-                            <ul>
-                                <li id="experience_text_acerta_li_1">Developed and maintained the Acerta website and internal backend services using Java (Spring Boot, Hibernate, SQL) in an agile team.</li>
-                                <li id="experience_text_acerta_li_2">Served as sole Java developer in a smaller team, owning XML data generation, export processes, and validation mechanisms.</li>
-                                <li id="experience_text_acerta_li_3">Resolved critical production issues and led technical meetings with managers and clients.</li>
-                                <li id="experience_text_acerta_li_4">Refactored legacy codebases following Clean Code and SOLID principles, supported by thorough testing and knowledge sharing.</li>
-                            </ul> 
-                        </div>
-                    </li>
-                    <li class="timeline-event" data-aos="fade-up" data-aos-delay=".2">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="experience_text_volvo_date">February 2018 - December 2019</p>
-                            <h3>Positive Thinking Company - Volvo Cars</h3>
-                            <h4>Junior Java Developer</h4>
-                            <ul>
-                                <li id="experience_text_volvo_li_1">Collaborated with international teams to develop and maintain software applications.</li>
-                                <li id="experience_text_volvo_li_2">Developed and maintained code used by factory workers, ensuring usability and efficiency.</li>
-                                <li id="experience_text_volvo_li_3">Initiated and implemented testing processes to enhance software reliability.</li>
-                                <li id="experience_text_volvo_li_4">Solely managed a project, refactoring legacy code with Clean Code principles.</li>
-                            </ul> 
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- ./experience -->
-    <!-- education  -->
-    <div class="section" id="education">
-        <div class="container">
-            <div class="col-md-12">
-                <h4>03</h4>
-                <h1 class="size-50" id="education_text_h1">Education</h1>
-                <div class="h-50"></div>
-            </div>
-            <div class="col-md-12">
-                <ul class="timeline">
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="education_text_scrum_date">Professional Training</p>
-                            <h3 id="education_text_scrum_h3">Scrum Training</h3>
-                            <ul>
-                                <li id="education_text_scrum_li_1">Agile principles, Scrum ceremonies, and iterative team delivery.</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="education_text_dc_date">Professional Training</p>
-                            <h3 id="education_text_dc_h3">Difficult Conversations</h3>
-                            <ul>
-                                <li id="education_text_dc_li_1">Constructive communication, feedback, and stakeholder alignment.</li>
-                            </ul>
-                        </div>
-                    </li>
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="education_text_date">January 2016 - April 2017</p>
-                            <h3 id="education_text_h3">Intec Brussels</h3>
-                            <h4>HBO 5</h4>
-                            <ul>
-                                <li id="education_text_li_1">Education of a year and a half, into one year</li>
-                                <li id="education_text_li_2">top 5 out of 200 applicants</li>
-                            </ul> 
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- ./education  -->
-    <!-- accomplishments  -->
-    <div class="section" id="accomplishments">
-        <div class="container">
-            <div class="col-md-12">
-                <h4>04</h4>
-                <h1 class="size-50" id="accomplishments_text_h1">Accomplishments</h1>
-                <div class="h-50"></div>
-            </div>
-            <div class="col-md-12">
-                <ul class="timeline">
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="accomplishments_text_date_ai">In Progress (WIP)</p>
-                            <h3 id="accomplishments_text_h3_ai">AI Certification</h3>
-                            <ul>
-                                <li id="accomplishments_text_li_ai">Currently working towards formal AI certification.</li>
-                            </ul> 
-                        </div>
-                    </li>
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <p class="timeline-event-thumbnail" id="accomplishments_text_date_1">May 2018</p>
-                            <h3>OCA</h3>
-                            <ul>
-                                <li id="accomplishments_text_li_1">Passing score of 82%</li>
-                            </ul> 
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- ./accomplishments  -->
-    <!-- skills  -->
-    <div class="section" id="skills">
-        <div class="container">
-            <div class="col-md-12">
-                <h4>05</h4>
-                <h1 class="size-50" id="skills_text_h1">Skills</h1>
-                <div class="h-50"></div>
-            </div>
-            <div class="col-md-12 col-lg-6">
-                <ul class="timeline">
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <h3 id="skills_text_h3_1">Programming Languages & Frameworks</h3>
-                            <h4 id="skills_text_h4_1_1">Advanced</h4>
-                            <ul>
-                                <li>Java 25</li>
-                                <li>Hibernate / JPA</li>
-                                <li>SQL</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_2_1">Skilled</h4>
-                            <ul>
-                                <li>Spring</li>
-                                <li>Spring Boot</li>
-                                <li>Angular 22</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_3_1">Competent</h4>
-                            <ul>
-                                <li>JAXB</li>
-                                <li>Java FX</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_4_1">Novice</h4>
-                            <ul>
-                                <li>Apache Camel</li>
-                                <li>Spring Batch</li>
-                                <li>Docker</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_5_1">Basic Knowledge</h4>
-                            <ul>
-                                <li>Spring Security</li>
-                            </ul> 
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-md-12 col-lg-3">
-                <ul class="timeline">
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <h3 id="skills_text_h3_2">Tools & Platforms</h3>
-                            <h4 id="skills_text_h4_1_2">Advanced</h4>
-                            <ul>
-                                <li>IntelliJ</li>
-                                <li>Visual Studio Code</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_2_2">Skilled</h4>
-                            <ul>
-                                <li>Maven</li>
-                                <li>Gradle</li>
-                                <li>GIT</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_3_2">Competent</h4>
-                            <ul>
-                                <li>Jenkins</li>
-                                <li>Hudson</li>
-                                <li>GitHub</li>
-                                <li>GitLab</li>
-                                <li>Bitbucket</li>
-                                <li>Jira</li>
-                                <li>Dynatrace</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_4_2">Novice</h4>
-                            <ul>
-                                <li>GitHub Actions</li>
-                                <li>OpenShift</li>
-                                <li>Backlog.md</li>
-                                <li>Rancher</li>
-                            </ul> 
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-md-12 col-lg-3">
-                <ul class="timeline">
-                    <li class="timeline-event" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <h3 id="skills_text_h3_3">Testing & Quality</h3>
-                            <h4 id="skills_text_h4_2_3">Skilled</h4>
-                            <ul>
-                                <li>JUnit</li>
-                                <li>Mockito</li>
-                                <li>Playwright</li>
-                            </ul> 
-                            <h4 id="skills_text_h4_5_2">Basic Knowledge</h4>
-                            <ul>
-                                <li>Cucumber</li>
-                            </ul>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="col-md-12 col-lg-3">
-                <ul class="timeline test">
-                    <li class="timeline-event test" data-aos="fade-up">
-                        <label class="timeline-event-icon"></label>
-                        <div class="timeline-event-copy">
-                            <h3>Databases</h3>
-                            <h4 id="skills_text_h4_2_4">Skilled</h4>
-                            <ul>
-                                <li>MSSQL</li>
-                                <li>Oracle</li>
-                                <li>PostgreSQL</li>
-                            </ul> 
-                        </div>
-                    </li>
-                </ul>
-            </div>    
-        </div>
-    </div>
-    <!-- ./skills  -->
 
-    <!-- contact -->
-    <div class="section" id="contact">
-        <div class="container">
-            <div class="col-md-12">
-                <h4>06</h4>
-                <h1 class="size-50" id="contact_text_h1">Contact  Me</h1>
-                <div class="h-50"></div>
-            </div>
-            <div class="col-md-4" data-aos="fade-up">
-                <h3 id="contact_text_h3_1">Mobile Number</h3>
-                <p>+32 474 96 78 20</p>
-            </div>    
-            <div class="col-md-4" data-aos="fade-up">
-                <h3>Email</h3>
-                <p><a href="mailto:jensberckmoeswerk@gmail.com">jensberckmoeswerk@gmail.com</a></p>
-            </div>
-            <div class="col-md-4" data-aos="fade-up">
-                <h3 id="contact_text_h3_2">Social Network</h3>
-                <ul class="social">
-                    <li><a href="https://www.linkedin.com/in/jensberckmoes"><i class="ion-social-linkedin"></i></a></li>
-                </ul>
-            </div>
-        </div>
-    </div>
-    <!-- ./contact -->
-
-    <!--DEMO01-->
-    <div id="animatedModal" class="popup-modal">
-        <!--THIS IS IMPORTANT! to close the modal, the class name has to match the name given on the ID -->
-        <div id="btn-close-modal" class="close-animatedModal close-popup-modal"> <i class="ion-close-round"></i> </div>
-        <div class="clearfix"></div>
-        <div class="modal-content">
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="heroName">
             <div class="container">
-                <div class="portfolio-padding">
-                    <div class="col-md-8 col-md-offset-2">
-                        <h2>Geschäfts Eines<br /> Web-Studios</h2>
-                        <div class="h-50"></div>
-                        <p>Appropriately maintain standards compliant total linkage with cutting-edge action items. Enthusiastically create seamless synergy rather than excellent value. Quickly promote premium strategic theme areas vis-a-vis.</p>
-                        <p>Appropriately maintain standards compliant total linkage with cutting-edge action items. Enthusiastically create seamless synergy rather than excellent value.</p>
-                        <br />
-                        <br />
-                        <br />
-                        <br />
-                        <p>Appropriately maintain standards compliant total linkage with cutting-edge action items. Enthusiastically create seamless synergy rather than excellent value. Quickly promote premium strategic theme areas vis-a-vis.</p>
-                        <p>Appropriately maintain standards compliant total linkage with cutting-edge action items. Enthusiastically create seamless synergy rather than excellent value.</p>
-                        <br />
-                        <br /> </div>
+                <div class="hero-content">
+                    <div class="status-badge">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span data-i18n="hero.badge">Currently at Sopra Steria · My Health</span>
+                    </div>
+
+                    <h1 class="hero-name" id="heroName">Jens Berckmoes</h1>
+                    <p class="hero-role" data-i18n="hero.role">Senior Fullstack Developer</p>
+                    <p class="hero-tagline" data-i18n="hero.tagline">7+ years crafting resilient enterprise software with Java (8–25), Spring Boot, and Angular 22 — combining Clean Code, SOLID architecture, and modern agentic AI workflows.</p>
+
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#contact">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                            <span data-i18n="hero.ctaContact">Get in touch</span>
+                        </a>
+                        <a class="btn btn-secondary" href="https://www.linkedin.com/in/jensberckmoes" target="_blank" rel="noopener noreferrer">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect x="2" y="9" width="4" height="12"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <button type="button" class="btn btn-ghost" data-action="print">
+                            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                                <rect x="6" y="14" width="12" height="8"></rect>
+                            </svg>
+                            <span data-i18n="hero.ctaPrint">Print / PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="metrics-strip">
+                    <div class="metric-card">
+                        <span class="metric-value" data-i18n="hero.metric1Value">7+</span>
+                        <span class="metric-label" data-i18n="hero.metric1Label">Years of experience</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value" data-i18n="hero.metric2Value">Java 25 · Angular 22</span>
+                        <span class="metric-label" data-i18n="hero.metric2Label">Core fullstack stack</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value" data-i18n="hero.metric3Value">Clean Code &amp; SOLID</span>
+                        <span class="metric-label" data-i18n="hero.metric3Label">Quality &amp; mentoring</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-value" data-i18n="hero.metric4Value">Agentic AI</span>
+                        <span class="metric-label" data-i18n="hero.metric4Label">Modern dev workflows</span>
+                    </div>
                 </div>
             </div>
+        </section>
+
+        <!-- 01 About -->
+        <section class="section" id="about" aria-labelledby="aboutHeading">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker" data-i18n="about.kicker">01</span>
+                    <h2 class="section-title" id="aboutHeading" data-i18n="about.title">About me</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-prose reveal">
+                        <p data-i18n="about.p1">Senior Fullstack Developer with 7+ years of experience building maintainable, business-critical systems in Java (8–25), Spring Boot, Hibernate, and Angular 22. I take clear ownership from architecture through production.</p>
+                        <p data-i18n="about.p2">Driven by clean code, automated testing, and continuous improvement—now also integrating agentic AI workflows into daily engineering. Known for pragmatic out-of-the-box thinking, mentoring junior peers, and aligning teams around the bigger picture.</p>
+                    </div>
+
+                    <div class="pillars-grid reveal">
+                        <article class="pillar-card">
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                                    <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                                    <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                                    <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="about.pillar1Title">Backend &amp; Architecture</h3>
+                            <p data-i18n="about.pillar1Desc">Java 8–25, Spring Boot, Hibernate/JPA, and relational databases (PostgreSQL, Oracle, MSSQL).</p>
+                        </article>
+
+                        <article class="pillar-card">
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="16 18 22 12 16 6"></polyline>
+                                    <polyline points="8 6 2 12 8 18"></polyline>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="about.pillar2Title">Modern Fullstack</h3>
+                            <p data-i18n="about.pillar2Desc">Angular 22 frontends, Playwright end-to-end testing, and Gradle/Maven build tooling.</p>
+                        </article>
+
+                        <article class="pillar-card">
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="about.pillar3Title">Quality &amp; Mentoring</h3>
+                            <p data-i18n="about.pillar3Desc">Clean Code, SOLID refactoring, thorough Java code reviews, and coaching junior developers.</p>
+                        </article>
+
+                        <article class="pillar-card">
+                            <div class="pillar-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+                                </svg>
+                            </div>
+                            <h3 data-i18n="about.pillar4Title">Agentic AI Workflows</h3>
+                            <p data-i18n="about.pillar4Desc">Integrating AI-assisted development practices into everyday engineering workflows.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Experience -->
+        <section class="section section-alt" id="experience" aria-labelledby="experienceHeading">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker" data-i18n="experience.kicker">02</span>
+                    <h2 class="section-title" id="experienceHeading" data-i18n="experience.title">Experience</h2>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item timeline-item--current reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-date" data-i18n="experience.sopra.date">February 2026 – Present</span>
+                            </div>
+                            <h3 class="timeline-company" data-i18n="experience.sopra.company">Sopra Steria — My Health</h3>
+                            <p class="timeline-role" data-i18n="experience.sopra.role">Senior Fullstack Developer · Java, Angular, Agentic AI</p>
+                            <ul class="timeline-bullets">
+                                <li data-i18n="experience.sopra.b1">Developing and supporting the My Health platform across the full stack with Java (21 → 25), Angular 22, and agentic-driven AI workflows.</li>
+                                <li data-i18n="experience.sopra.b2">Taking on senior responsibilities, including Java code reviews and mentoring junior developers.</li>
+                                <li data-i18n="experience.sopra.b3">Led the build system migration from Maven to Gradle and upgraded the codebase from Java 21 to Java 25.</li>
+                                <li data-i18n="experience.sopra.b4">Executed a GitHub repository migration across accounts and collaborated with a junior developer to set up an agentic AI workflow.</li>
+                            </ul>
+                            <ul class="tag-list" aria-label="Technologies">
+                                <li class="tag">Java 25</li>
+                                <li class="tag">Angular 22</li>
+                                <li class="tag">Gradle</li>
+                                <li class="tag">Playwright</li>
+                                <li class="tag">GitHub</li>
+                                <li class="tag">Agentic AI</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item timeline-item--subtle reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card timeline-card--subtle">
+                            <div class="timeline-meta">
+                                <span class="timeline-date" data-i18n="experience.sabbatical.date">March 2024 – January 2026</span>
+                            </div>
+                            <h3 class="timeline-company" data-i18n="experience.sabbatical.title">Family Sabbatical</h3>
+                            <p class="timeline-summary" data-i18n="experience.sabbatical.desc">Career break to care for family while keeping Java and Angular skills sharp through personal projects.</p>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-date" data-i18n="experience.acerta.date">January 2020 – March 2024</span>
+                            </div>
+                            <h3 class="timeline-company" data-i18n="experience.acerta.company">Assign — Acerta</h3>
+                            <p class="timeline-role" data-i18n="experience.acerta.role">Medior Java Developer</p>
+                            <ul class="timeline-bullets">
+                                <li data-i18n="experience.acerta.b1">Developed and maintained the Acerta website and internal backend services using Java (Spring Boot, Hibernate, SQL) in an agile team.</li>
+                                <li data-i18n="experience.acerta.b2">Acted as sole Java developer within a dedicated team, owning XML data generation, export pipelines, and validation mechanisms.</li>
+                                <li data-i18n="experience.acerta.b3">Resolved critical production incidents and led technical discussions with managers and clients.</li>
+                                <li data-i18n="experience.acerta.b4">Refactored legacy codebases following Clean Code and SOLID principles, supported by automated testing and knowledge sharing.</li>
+                            </ul>
+                            <ul class="tag-list" aria-label="Technologies">
+                                <li class="tag">Java</li>
+                                <li class="tag">Spring Boot</li>
+                                <li class="tag">Hibernate</li>
+                                <li class="tag">SQL</li>
+                                <li class="tag">XML / JAXB</li>
+                                <li class="tag">SOLID</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="timeline-card">
+                            <div class="timeline-meta">
+                                <span class="timeline-date" data-i18n="experience.volvo.date">February 2018 – December 2019</span>
+                            </div>
+                            <h3 class="timeline-company" data-i18n="experience.volvo.company">Positive Thinking Company — Volvo Cars</h3>
+                            <p class="timeline-role" data-i18n="experience.volvo.role">Junior Java Developer</p>
+                            <ul class="timeline-bullets">
+                                <li data-i18n="experience.volvo.b1">Collaborated with international teams to develop and maintain enterprise software applications.</li>
+                                <li data-i18n="experience.volvo.b2">Built and maintained applications used daily by factory workers, focusing on usability and operational efficiency.</li>
+                                <li data-i18n="experience.volvo.b3">Initiated and implemented automated testing processes to improve software reliability.</li>
+                                <li data-i18n="experience.volvo.b4">Independently managed a legacy project, refactoring the codebase according to Clean Code principles.</li>
+                            </ul>
+                            <ul class="tag-list" aria-label="Technologies">
+                                <li class="tag">Java</li>
+                                <li class="tag">JUnit</li>
+                                <li class="tag">Clean Code</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 Skills -->
+        <section class="section" id="skills" aria-labelledby="skillsHeading">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker" data-i18n="skills.kicker">03</span>
+                    <h2 class="section-title" id="skillsHeading" data-i18n="skills.title">Skills</h2>
+                    <p class="section-subtitle" data-i18n="skills.subtitle">Structured by domain and hands-on proficiency.</p>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card-title" data-i18n="skills.cat.languages">Languages &amp; Frameworks</h3>
+
+                        <div class="skill-tier">
+                            <span class="tier-label tier-label--advanced" data-i18n="skills.tier.advanced">Advanced</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--advanced">Java 25</li>
+                                <li class="skill-pill skill-pill--advanced">Hibernate / JPA</li>
+                                <li class="skill-pill skill-pill--advanced">SQL</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label tier-label--skilled" data-i18n="skills.tier.skilled">Skilled</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--skilled">Spring</li>
+                                <li class="skill-pill skill-pill--skilled">Spring Boot</li>
+                                <li class="skill-pill skill-pill--skilled">Angular 22</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label" data-i18n="skills.tier.competent">Competent</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill">JAXB</li>
+                                <li class="skill-pill">JavaFX</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label" data-i18n="skills.tier.familiar">Familiar</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--familiar">Apache Camel</li>
+                                <li class="skill-pill skill-pill--familiar">Spring Batch</li>
+                                <li class="skill-pill skill-pill--familiar">Docker</li>
+                                <li class="skill-pill skill-pill--familiar">Spring Security</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card-title" data-i18n="skills.cat.tools">Tools &amp; Platforms</h3>
+
+                        <div class="skill-tier">
+                            <span class="tier-label tier-label--advanced" data-i18n="skills.tier.advanced">Advanced</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--advanced">IntelliJ IDEA</li>
+                                <li class="skill-pill skill-pill--advanced">Visual Studio Code</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label tier-label--skilled" data-i18n="skills.tier.skilled">Skilled</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--skilled">Maven</li>
+                                <li class="skill-pill skill-pill--skilled">Gradle</li>
+                                <li class="skill-pill skill-pill--skilled">Git</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label" data-i18n="skills.tier.competent">Competent</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill">GitHub</li>
+                                <li class="skill-pill">GitLab</li>
+                                <li class="skill-pill">Bitbucket</li>
+                                <li class="skill-pill">Jenkins</li>
+                                <li class="skill-pill">Hudson</li>
+                                <li class="skill-pill">Jira</li>
+                                <li class="skill-pill">Dynatrace</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label" data-i18n="skills.tier.familiar">Familiar</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--familiar">GitHub Actions</li>
+                                <li class="skill-pill skill-pill--familiar">OpenShift</li>
+                                <li class="skill-pill skill-pill--familiar">Backlog.md</li>
+                                <li class="skill-pill skill-pill--familiar">Rancher</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card-title" data-i18n="skills.cat.testing">Testing &amp; Quality</h3>
+
+                        <div class="skill-tier">
+                            <span class="tier-label tier-label--skilled" data-i18n="skills.tier.skilled">Skilled</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--skilled">JUnit</li>
+                                <li class="skill-pill skill-pill--skilled">Mockito</li>
+                                <li class="skill-pill skill-pill--skilled">Playwright</li>
+                            </ul>
+                        </div>
+
+                        <div class="skill-tier">
+                            <span class="tier-label" data-i18n="skills.tier.familiar">Familiar</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--familiar">Cucumber</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="skill-card reveal">
+                        <h3 class="skill-card-title" data-i18n="skills.cat.databases">Databases</h3>
+
+                        <div class="skill-tier">
+                            <span class="tier-label tier-label--skilled" data-i18n="skills.tier.skilled">Skilled</span>
+                            <ul class="skill-pills">
+                                <li class="skill-pill skill-pill--skilled">PostgreSQL</li>
+                                <li class="skill-pill skill-pill--skilled">MSSQL</li>
+                                <li class="skill-pill skill-pill--skilled">Oracle</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 Education & Certifications -->
+        <section class="section section-alt" id="education" aria-labelledby="educationHeading">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker" data-i18n="education.kicker">04</span>
+                    <h2 class="section-title" id="educationHeading" data-i18n="education.title">Education &amp; Certifications</h2>
+                </div>
+
+                <div class="edu-columns">
+                    <div class="edu-column reveal">
+                        <h3 class="edu-column-title" data-i18n="education.colEducation">Education &amp; Training</h3>
+
+                        <article class="edu-card">
+                            <span class="edu-date" data-i18n="education.intec.date">January 2016 – April 2017</span>
+                            <h4 class="edu-title" data-i18n="education.intec.title">Intec Brussels</h4>
+                            <p class="edu-subtitle" data-i18n="education.intec.subtitle">HBO 5</p>
+                            <ul class="edu-bullets">
+                                <li data-i18n="education.intec.b1">Completed an accelerated 18-month curriculum in 12 months.</li>
+                                <li data-i18n="education.intec.b2">Selected in the top 5 out of 200 applicants.</li>
+                            </ul>
+                        </article>
+
+                        <article class="edu-card">
+                            <span class="edu-date" data-i18n="education.scrum.date">Professional Training</span>
+                            <h4 class="edu-title" data-i18n="education.scrum.title">Scrum Training</h4>
+                            <p class="edu-desc" data-i18n="education.scrum.b1">Agile principles, Scrum ceremonies, and iterative team delivery.</p>
+                        </article>
+
+                        <article class="edu-card">
+                            <span class="edu-date" data-i18n="education.dc.date">Professional Training</span>
+                            <h4 class="edu-title" data-i18n="education.dc.title">Difficult Conversations</h4>
+                            <p class="edu-desc" data-i18n="education.dc.b1">Constructive communication, feedback, and stakeholder alignment.</p>
+                        </article>
+                    </div>
+
+                    <div class="edu-column reveal">
+                        <h3 class="edu-column-title" data-i18n="education.colCertifications">Certifications</h3>
+
+                        <article class="edu-card edu-card--highlight">
+                            <span class="wip-badge" data-i18n="education.ai.badge">In Progress (WIP)</span>
+                            <h4 class="edu-title" data-i18n="education.ai.title">AI Certification</h4>
+                            <p class="edu-desc" data-i18n="education.ai.b1">Currently preparing for formal AI certification.</p>
+                        </article>
+
+                        <article class="edu-card">
+                            <span class="edu-date" data-i18n="education.oca.date">May 2018</span>
+                            <h4 class="edu-title" data-i18n="education.oca.title">Oracle Certified Associate (OCA) — Java</h4>
+                            <p class="edu-desc" data-i18n="education.oca.b1">Certified with a passing score of 82%.</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 Contact -->
+        <section class="section" id="contact" aria-labelledby="contactHeading">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker" data-i18n="contact.kicker">05</span>
+                    <h2 class="section-title" id="contactHeading" data-i18n="contact.title">Contact</h2>
+                    <p class="section-subtitle" data-i18n="contact.subtitle">Open to connecting with fellow engineers, leads, and recruiters.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card reveal">
+                        <div class="contact-card-top">
+                            <div class="contact-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <span class="contact-label" data-i18n="contact.emailLabel">Email</span>
+                        </div>
+                        <a class="contact-value" href="mailto:jensberckmoeswerk@gmail.com">jensberckmoeswerk@gmail.com</a>
+                        <button type="button" class="copy-btn" id="copyEmailBtn" data-copy="jensberckmoeswerk@gmail.com">
+                            <svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            <svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span data-i18n="ui.copyEmail">Copy email</span>
+                        </button>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <div class="contact-card-top">
+                            <div class="contact-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <span class="contact-label" data-i18n="contact.phoneLabel">Phone</span>
+                        </div>
+                        <a class="contact-value" href="tel:+32474967820">+32 474 96 78 20</a>
+                    </div>
+
+                    <div class="contact-card reveal">
+                        <div class="contact-card-top">
+                            <div class="contact-icon" aria-hidden="true">
+                                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </div>
+                            <span class="contact-label" data-i18n="contact.linkedinLabel">LinkedIn</span>
+                        </div>
+                        <a class="contact-value contact-value--link" href="https://www.linkedin.com/in/jensberckmoes" target="_blank" rel="noopener noreferrer">
+                            <span data-i18n="contact.linkedinCta">linkedin.com/in/jensberckmoes</span>
+                            <svg class="icon icon-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                <polyline points="15 3 21 3 21 9"></polyline>
+                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy" data-i18n="footer.copyright">© 2026 Jens Berckmoes</p>
+            <a class="back-to-top" href="#top" data-i18n="ui.backToTop">Back to top</a>
         </div>
-    </div>
-    <!-- jQuery -->
-    <script src="js/jquery.js"></script>
-    <!--  plugins  -->
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/plugins.js"></script>
-    <script src="js/aos.js"></script>
-    <script src="js/jquery.form.js"></script>
-    <script src="js/jquery.validate.min.js"></script>
+    </footer>
 
-    <!--  main script  -->
-    <script src="js/custom.js"></script>
+    <script defer src="js/i18n.js"></script>
+    <script defer src="js/main.js"></script>
 </body>
-
 </html>
