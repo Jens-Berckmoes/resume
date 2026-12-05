@@ -601,18 +601,6 @@ button {
     box-shadow: var(--shadow-md);
 }
 
-.pillar-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    margin-bottom: 12px;
-    border-radius: var(--radius-sm);
-    background: var(--accent-soft);
-    color: var(--accent);
-}
-
 .pillar-card h3 {
     font-size: 0.98rem;
     font-weight: 600;

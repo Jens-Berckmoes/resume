@@ -69,13 +69,18 @@ window.RESUME_I18N = Object.freeze({
         'experience.acerta.b3': 'Resolved critical production incidents and led technical discussions with managers and clients.',
         'experience.acerta.b4': 'Refactored legacy codebases following Clean Code and SOLID principles, supported by automated testing and knowledge sharing.',
 
-        'experience.volvo.date': 'February 2018 – December 2019',
+        'experience.volvo.date': 'April 2018 – January 2020',
         'experience.volvo.company': 'Positive Thinking Company — Volvo Cars',
         'experience.volvo.role': 'Junior Java Developer',
         'experience.volvo.b1': 'Collaborated with international teams to develop and maintain enterprise software applications.',
         'experience.volvo.b2': 'Built and maintained applications used daily by factory workers, focusing on usability and operational efficiency.',
         'experience.volvo.b3': 'Initiated and implemented automated testing processes to improve software reliability.',
         'experience.volvo.b4': 'Independently managed a legacy project, refactoring the codebase according to Clean Code principles.',
+
+        'experience.cegeka.date': 'April 2017 – November 2017',
+        'experience.cegeka.company': 'Cegeka',
+        'experience.cegeka.role': 'Junior Consultant · Frontend',
+        'experience.cegeka.desc': 'Developed and maintained web applications in a frontend-focused consulting role during an 8-month contract.',
 
         'skills.kicker': '03',
         'skills.title': 'Skills',
@@ -189,13 +194,18 @@ window.RESUME_I18N = Object.freeze({
         'experience.acerta.b3': 'Loste kritieke productie-incidenten op en leidde technische overlegmomenten met managers en klanten.',
         'experience.acerta.b4': 'Herschreef legacy codebases volgens Clean Code- en SOLID-principes, ondersteund door geautomatiseerde tests en kennisdeling.',
 
-        'experience.volvo.date': 'februari 2018 – december 2019',
+        'experience.volvo.date': 'april 2018 – januari 2020',
         'experience.volvo.company': 'Positive Thinking Company — Volvo Cars',
         'experience.volvo.role': 'Junior Java Developer',
         'experience.volvo.b1': 'Samengewerkt met internationale teams aan de ontwikkeling en het onderhoud van bedrijfsapplicaties.',
         'experience.volvo.b2': 'Applicaties gebouwd en onderhouden voor dagelijks gebruik door fabrieksmedewerkers, met focus op gebruiksgemak en efficiëntie.',
         'experience.volvo.b3': 'Geautomatiseerde testprocessen geïnitieerd en geïmplementeerd om de betrouwbaarheid van de software te verhogen.',
         'experience.volvo.b4': 'Zelfstandig een legacy-project beheerd en geherstructureerd volgens Clean Code-principes.',
+
+        'experience.cegeka.date': 'april 2017 – november 2017',
+        'experience.cegeka.company': 'Cegeka',
+        'experience.cegeka.role': 'Junior Consultant · Frontend',
+        'experience.cegeka.desc': 'Ontwikkelde en onderhield webapplicaties in een frontend-gerichte consultancyrol tijdens een contract van 8 maanden.',
 
         'skills.kicker': '03',
         'skills.title': 'Vaardigheden',
@@ -309,13 +319,18 @@ window.RESUME_I18N = Object.freeze({
         'experience.acerta.b3': 'Résolution d’incidents critiques en production et animation de réunions techniques avec les responsables et les clients.',
         'experience.acerta.b4': 'Refactorisation de bases de code existantes selon les principes Clean Code et SOLID, appuyée par des tests automatisés et le partage de connaissances.',
 
-        'experience.volvo.date': 'Février 2018 – décembre 2019',
+        'experience.volvo.date': 'Avril 2018 – janvier 2020',
         'experience.volvo.company': 'Positive Thinking Company — Volvo Cars',
         'experience.volvo.role': 'Développeur Java Junior',
         'experience.volvo.b1': 'Collaboration avec des équipes internationales pour développer et maintenir des applications logicielles d’entreprise.',
         'experience.volvo.b2': 'Conception et maintenance d’applications utilisées quotidiennement par les opérateurs d’usine, en veillant à l’ergonomie et à l’efficacité.',
         'experience.volvo.b3': 'Initiation et mise en place de processus de test automatisés pour renforcer la fiabilité logicielle.',
         'experience.volvo.b4': 'Gestion autonome d’un projet existant avec refactorisation complète du code selon les principes Clean Code.',
+
+        'experience.cegeka.date': 'Avril 2017 – novembre 2017',
+        'experience.cegeka.company': 'Cegeka',
+        'experience.cegeka.role': 'Consultant Junior · Frontend',
+        'experience.cegeka.desc': 'Développement et maintenance d’applications web dans un rôle de consultant orienté frontend lors d’un contrat de 8 mois.',
 
         'skills.kicker': '03',
         'skills.title': 'Compétences',
